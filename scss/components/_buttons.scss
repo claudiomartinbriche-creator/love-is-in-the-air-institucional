@@ -1,0 +1,69 @@
+// ==========================================================================
+// _buttons.scss — Sistema de botones (usa %placeholder + @extend)
+// ==========================================================================
+
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+// Placeholder base que comparten todos los botones (DRY vía @extend)
+%btn-base {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 2.2rem;
+  border-radius: $radius-lg;
+  font-family: $font-body;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition: $transition-base;
+  cursor: pointer;
+  font-size: $fs-base;
+
+  &:hover, &:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: $shadow-hover;
+  }
+}
+
+.btn-primario {
+  @extend %btn-base;
+  background-color: $color-terracotta;
+  border-color: $color-terracotta;
+  color: $color-white;
+
+  &:hover, &:focus-visible {
+    background-color: $color-terracotta-dark;
+    border-color: $color-terracotta-dark;
+    color: $color-white;
+  }
+}
+
+.btn-secundario {
+  @extend %btn-base;
+  background-color: transparent;
+  border-color: $color-brown;
+  color: $color-brown;
+
+  &:hover, &:focus-visible {
+    background-color: $color-brown;
+    color: $color-white;
+  }
+}
+
+.btn-whatsapp {
+  @extend %btn-base;
+  background-color: $color-sage;
+  border-color: $color-sage;
+  color: $color-white;
+
+  &:hover, &:focus-visible {
+    background-color: $color-sage-dark;
+    border-color: $color-sage-dark;
+    color: $color-white;
+  }
+}
+
+.btn-lg { padding: 1.1rem 2.6rem; font-size: 1.05rem; }
+.btn-sm { padding: 0.55rem 1.4rem; font-size: 0.85rem; }

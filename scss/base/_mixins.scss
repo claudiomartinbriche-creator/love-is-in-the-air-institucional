@@ -1,0 +1,102 @@
+// ==========================================================================
+// _mixins.scss — Mixins reutilizables
+// ==========================================================================
+
+@use 'variables' as *;
+
+// Responsive breakpoints
+@mixin respond-up($breakpoint) {
+  @if $breakpoint == sm {
+    @media (min-width: $bp-sm) { @content; }
+  } @else if $breakpoint == md {
+    @media (min-width: $bp-md) { @content; }
+  } @else if $breakpoint == lg {
+    @media (min-width: $bp-lg) { @content; }
+  } @else if $breakpoint == xl {
+    @media (min-width: $bp-xl) { @content; }
+  }
+}
+
+@mixin respond-down($breakpoint) {
+  @if $breakpoint == sm {
+    @media (max-width: #{$bp-sm - 1px}) { @content; }
+  } @else if $breakpoint == md {
+    @media (max-width: #{$bp-md - 1px}) { @content; }
+  } @else if $breakpoint == lg {
+    @media (max-width: #{$bp-lg - 1px}) { @content; }
+  }
+}
+
+// Flex helpers
+@mixin flex-center($direction: row) {
+  display: flex;
+  flex-direction: $direction;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between($direction: row) {
+  display: flex;
+  flex-direction: $direction;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// Botón base — usado por todos los botones del sitio (extend/placeholder)
+@mixin button-variant($bg, $color: $color-white, $hover-bg: darken($bg, 8%)) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  border-radius: $radius-lg;
+  background-color: $bg;
+  color: $color;
+  border: 2px solid $bg;
+  font-family: $font-body;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  transition: $transition-base;
+  cursor: pointer;
+
+  &:hover, &:focus-visible {
+    background-color: $hover-bg;
+    border-color: $hover-bg;
+    color: $color;
+    transform: translateY(-3px);
+    box-shadow: $shadow-hover;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $color-sage;
+    outline-offset: 2px;
+  }
+}
+
+// Card con hover elevado
+@mixin card-hover {
+  transition: $transition-slow;
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: $shadow-hover;
+  }
+}
+
+// Texto con ancho máximo legible
+@mixin readable-measure($max: 65ch) {
+  max-width: $max;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+// Fade-in + slide-up al hacer scroll (usado con IntersectionObserver en JS)
+@mixin reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

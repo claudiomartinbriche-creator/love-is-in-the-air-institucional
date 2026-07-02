@@ -1,0 +1,131 @@
+// ==========================================================================
+// _home.scss — Estilos exclusivos de index.html
+// ==========================================================================
+
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 6rem;
+  overflow: hidden;
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(120deg, rgba($color-cream, 0.94) 0%, rgba($color-cream, 0.55) 55%, rgba($color-brown, 0.25) 100%),
+                       url('../assets/img/hero-rincon.jpg');
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+  }
+
+  .hero-content {
+    animation: hero-fade-in 1.1s ease both;
+  }
+
+  h1 {
+    animation: hero-slide-up 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  }
+
+  .lead {
+    animation: hero-slide-up 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  }
+
+  .hero-cta {
+    animation: hero-slide-up 1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-scroll-cue {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 26px;
+    height: 42px;
+    border: 2px solid $color-brown;
+    border-radius: 20px;
+    opacity: 0.6;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 8px;
+      background: $color-terracotta;
+      border-radius: 2px;
+      animation: scroll-cue 1.8s ease infinite;
+    }
+  }
+}
+
+@keyframes hero-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes hero-slide-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scroll-cue {
+  0% { opacity: 1; top: 8px; }
+  100% { opacity: 0; top: 20px; }
+}
+
+// Pilares de marca (Artesanal / Sensorial / Cercanía)
+.pilares {
+  padding: $section-padding-y-mobile 0;
+  @include respond-up(md) { padding: $section-padding-y 0; }
+
+  .pilar-num {
+    font-family: $font-display;
+    font-size: 3rem;
+    color: rgba($color-terracotta, 0.25);
+    font-weight: 700;
+    line-height: 1;
+  }
+}
+
+// Sección Cholo (personaje de marca)
+.seccion-cholo {
+  background: $color-beige;
+  padding: $section-padding-y-mobile 0;
+  @include respond-up(md) { padding: $section-padding-y 0; }
+
+  .cholo-img-frame {
+    border-radius: $radius-lg;
+    overflow: hidden;
+    box-shadow: $shadow-soft;
+    @include reveal-on-scroll;
+  }
+}
+
+// Franja de productos destacados
+.productos-destacados {
+  padding: $section-padding-y-mobile 0;
+  @include respond-up(md) { padding: $section-padding-y 0; }
+}
+
+// CTA final
+.cta-final {
+  background: linear-gradient(135deg, $color-terracotta 0%, $color-terracotta-dark 100%);
+  color: $color-white;
+  padding: 4.5rem 0;
+  text-align: center;
+
+  h2 { color: $color-white; }
+  p { color: rgba($color-white, 0.9); }
+}
+
+.reveal { @include reveal-on-scroll; }

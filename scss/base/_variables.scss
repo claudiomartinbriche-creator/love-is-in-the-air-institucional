@@ -1,0 +1,53 @@
+// ==========================================================================
+// _variables.scss — Identidad de marca Love is in the Air
+// ==========================================================================
+
+// Paleta cromática (análoga cálida con acento)
+$color-cream:      #F8F3EC;
+$color-beige:       #E8DCC8;
+$color-terracotta:  #C97B4A;
+$color-terracotta-dark: #A85F35;
+$color-brown:       #5B3E2B;
+$color-sage:        #9CAF88;
+$color-sage-dark:   #7C9169;
+$color-white:       #FFFFFF;
+$color-dark:        #2E2620;
+$color-gray:        #8A8074;
+
+// Tipografía
+$font-display: 'Cormorant Garamond', serif;
+$font-body: 'Jost', sans-serif;
+
+// Tamaños tipográficos
+$fs-xxl: clamp(2.5rem, 5vw, 4.5rem);
+$fs-xl:  clamp(2rem, 4vw, 3rem);
+$fs-lg:  clamp(1.5rem, 3vw, 2.2rem);
+$fs-md:  1.15rem;
+$fs-base: 1rem;
+$fs-sm:  0.875rem;
+
+// Espaciados
+$spacer: 1rem;
+$section-padding-y: 6rem;
+$section-padding-y-mobile: 3rem;
+
+// Bordes y sombras
+$radius-sm: 6px;
+$radius-md: 14px;
+$radius-lg: 28px;
+$shadow-soft: 0 10px 30px rgba(91, 62, 43, 0.12);
+$shadow-hover: 0 16px 40px rgba(91, 62, 43, 0.2);
+
+// Transiciones
+$transition-base: all 0.3s ease;
+$transition-slow: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+
+// Breakpoints (coinciden con Bootstrap para consistencia)
+$bp-sm: 576px;
+$bp-md: 768px;
+$bp-lg: 992px;
+$bp-xl: 1200px;
+
+// Z-index
+$z-nav: 1000;
+$z-modal: 1100;

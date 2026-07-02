@@ -1,0 +1,55 @@
+// ==========================================================================
+// _typography.scss — Escala tipográfica
+// ==========================================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+h1, h2, h3, h4 {
+  font-family: $font-display;
+  font-weight: 600;
+  color: $color-brown;
+  line-height: 1.15;
+  margin: 0 0 1rem;
+}
+
+h1 { font-size: $fs-xxl; }
+h2 { font-size: $fs-xl; }
+h3 { font-size: $fs-lg; }
+h4 { font-size: $fs-md; font-weight: 700; }
+
+p {
+  margin: 0 0 1rem;
+  color: $color-dark;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: $font-body;
+  font-size: $fs-sm;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: $color-terracotta-dark;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 2px;
+    background: $color-sage;
+    margin-right: 0.6rem;
+    vertical-align: middle;
+  }
+}
+
+.lead {
+  font-size: $fs-md;
+  color: $color-gray;
+  @include readable-measure(60ch);
+}
+
+.text-center { text-align: center; }
+.text-sage { color: $color-sage-dark; }
+.text-terracotta { color: $color-terracotta-dark; }

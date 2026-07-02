@@ -1,0 +1,60 @@
+// ==========================================================================
+// _footer.scss — Pie de página
+// ==========================================================================
+
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.footer-marca {
+  background-color: $color-brown;
+  color: rgba($color-white, 0.85);
+  padding: 4rem 0 2rem;
+
+  h5 {
+    font-family: $font-display;
+    color: $color-white;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+
+  a {
+    color: rgba($color-white, 0.75);
+    transition: $transition-base;
+
+    &:hover {
+      color: $color-sage;
+      padding-left: 4px;
+    }
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+
+    a {
+      @include flex-center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba($color-white, 0.1);
+
+      &:hover {
+        background: $color-sage;
+        transform: translateY(-3px);
+        padding-left: 0;
+      }
+
+      svg { width: 18px; height: 18px; fill: currentColor; }
+    }
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba($color-white, 0.15);
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    font-size: $fs-sm;
+    color: rgba($color-white, 0.6);
+    text-align: center;
+  }
+}

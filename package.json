@@ -1,0 +1,16 @@
+{
+  "name": "love-is-in-the-air-institucional",
+  "version": "1.0.0",
+  "description": "Sitio institucional estático — Proyecto final Desarrollo Web",
+  "scripts": {
+    "build:css": "sass scss/style.scss css/style.css --style=expanded",
+    "watch:css": "sass scss/style.scss css/style.css --watch --style=expanded"
+  },
+  "devDependencies": {
+    "sass": "^1.101.0"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "puppeteer": "^25.3.0"
+  }
+}
